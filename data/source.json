@@ -1,0 +1,11 @@
+{
+ "type": "reel",
+ "producteur": "ANRT",
+ "fiche": "https://data.gov.ma/data/dataset/parc-de-l-internet-2006-2022",
+ "fichier": "parc_internet.xlsx",
+ "lignes": 1494,
+ "valeurs_renseignees": 1311,
+ "periode_min": "T1-2006",
+ "periode_max": "T3-2026",
+ "series": 18
+}

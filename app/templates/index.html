@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parc Internet au Maroc – tableau de bord Spark</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+:root{--encre:#14202b;--gris:#5d6b78;--fond:#e8edf1;--blanc:#fff;--teal:#0e8a8a;--ambre:#e07a1f;--bord:#cbd4dc;--ok:#1f7a4d;--alerte:#b83a2e;
+--titre:"Barlow Condensed","Arial Narrow",sans-serif;--texte:"Public Sans",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root{--encre:#e6ecf1;--gris:#9fadba;--fond:#11171d;--blanc:#192129;--bord:#33404b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fond);color:var(--encre);font:16px/1.55 var(--texte)}
+.rail{position:fixed;inset:0 auto 0 0;width:230px;padding:28px 22px;background:#14202b;color:#e6ecf1;display:flex;flex-direction:column;gap:22px}
+.rail h1{font:700 30px/1.02 var(--titre);margin:0}
+.rail p{margin:0;color:#9fadba;font-size:13px}
+.rail nav a{display:block;color:#e6ecf1;text-decoration:none;padding:7px 0;border-bottom:1px dashed #3f505e;font-size:14px}
+.rail nav a:hover,.rail nav a:focus-visible{color:var(--teal);outline:none;border-color:var(--teal)}
+main{margin-left:230px;padding:32px 44px 80px;max-width:1180px}
+section{padding:30px 0 34px;border-bottom:3px dashed var(--teal)}
+section:last-of-type{border-bottom:0}
+h2{font:700 32px/1.1 var(--titre);margin:0 0 6px}
+.sous{color:var(--gris);margin:0 0 20px;max-width:72ch}
+.bandeau{padding:10px 14px;margin-bottom:10px;font-size:14px;border-left:5px solid var(--teal);background:var(--blanc)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));border:1px solid var(--bord);background:var(--blanc)}
+.kpi{padding:16px 18px;border-right:1px solid var(--bord)}
+.kpi:last-child{border-right:0}
+.kpi b{display:block;font:700 38px/1 var(--titre)}
+.kpi span{font-size:13px;color:var(--gris)}
+.kpi em{font-style:normal;font-size:13px;font-weight:600;color:var(--ok)}
+.grille{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.zone{background:var(--blanc);border:1px solid var(--bord);padding:16px;margin-bottom:0}
+.zone h3{margin:0 0 10px;font:600 20px var(--titre)}
+.zone .note{font-size:13px;color:var(--gris);margin:8px 0 0}
+canvas{max-width:100%}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 8px;text-align:left;border-bottom:1px solid var(--bord)}
+th{font-weight:600;color:var(--gris)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.tag{display:inline-block;padding:1px 9px;font-size:12px;font-weight:600;border:1px solid var(--ok);color:var(--ok)}
+.formu{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:16px}
+label{font-size:13px;color:var(--gris);display:flex;flex-direction:column;gap:4px}
+select,input{font:inherit;padding:9px 10px;border:1px solid var(--bord);background:var(--blanc);color:var(--encre);min-width:170px}
+button{font:600 16px var(--titre);letter-spacing:.3px;padding:11px 18px;background:var(--teal);color:#fff;border:0;cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--ambre);outline-offset:2px}
+.vide{color:var(--gris);font-style:italic}.err{color:var(--alerte)}
+@media(max-width:900px){.rail{position:static;width:auto;flex-direction:row;flex-wrap:wrap;align-items:center}main{margin:0;padding:20px}.grille{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <h1>Parc Internet du Maroc</h1>
+  <p>Données ANRT 2006–2026, traitées avec Apache Spark.</p>
+  <nav><a href="#flux">Flux de données</a><a href="#bilan">Vue d'ensemble</a><a href="#operateurs">Opérateurs</a>
+  <a href="#saison">Saisonnalité</a><a href="#modele">Qualité du modèle</a><a href="#prevoir">Prévoir</a></nav>
+</aside>
+<main>
+<div id="bandeau-source"></div>
+
+<section id="flux">
+  <h2>Flux de données</h2>
+  <p class="sous">Les micro-lots arrivent dans le dossier surveillé par Spark Structured Streaming. Chaque lot est nettoyé avec Spark SQL : unités harmonisées, dates, cellules vides rejetées.</p>
+  <div class="kpis" id="kpi-flux"></div>
+</section>
+
+<section id="bilan">
+  <h2>Vue d'ensemble</h2>
+  <p class="sous">Chiffres du dernier trimestre disponible, calculés par Spark SQL. Le parc est exprimé en milliers d'abonnements.</p>
+  <div class="kpis" id="kpis" style="margin-bottom:24px"></div>
+  <div class="grille">
+    <div class="zone"><h3>Parc global et mobile (milliers)</h3><canvas id="c-global"></canvas></div>
+    <div class="zone"><h3>Internet fixe : ADSL et fibre FTTH (milliers)</h3><canvas id="c-fixe"></canvas>
+      <p class="note">La fibre a dépassé l'ADSL : le parc ADSL baisse tandis que la fibre progresse.</p></div>
+  </div>
+</section>
+
+<section id="operateurs">
+  <h2>Opérateurs</h2>
+  <p class="sous">Part de chaque opérateur dans le parc Internet total, et croissance sur un an de chaque série.</p>
+  <div class="grille">
+    <div class="zone"><h3>Parts de marché dans le temps (%)</h3><canvas id="c-parts"></canvas></div>
+    <div class="zone"><h3>Croissance sur un an par série</h3><table id="t-croissance"></table></div>
+  </div>
+</section>
+
+<section id="saison">
+  <h2>Saisonnalité</h2>
+  <p class="sous">Ajout net moyen d'abonnements par trimestre sur les 5 dernières années, et les trimestres les plus dynamiques depuis 2006.</p>
+  <div class="grille">
+    <div class="zone"><h3>Ajout net moyen par trimestre (milliers)</h3><canvas id="c-saison"></canvas></div>
+    <div class="zone"><h3>Trimestres records</h3><table id="t-records"></table></div>
+  </div>
+</section>
+
+<section id="modele">
+  <h2>Qualité du modèle de prévision</h2>
+  <p class="sous">Modèle entraîné sur le passé et testé sur les 8 derniers trimestres, comparé à deux baselines. L'erreur est le pourcentage moyen d'écart (MAPE) sur le parc du trimestre.</p>
+  <div class="grille">
+    <div class="zone"><h3>Résultats sur la période de test</h3><table id="t-metrics"></table><p class="note" id="note-metrics"></p></div>
+    <div class="zone"><h3>Test : réel et prévu</h3>
+      <label>Série <select id="bt-serie"></select></label><canvas id="c-bt"></canvas></div>
+  </div>
+</section>
+
+<section id="prevoir">
+  <h2>Prévoir</h2>
+  <p class="sous">Choisissez une série et un horizon : Spark MLlib prévoit les trimestres suivants, un à un, en réutilisant chaque prévision pour la suivante. L'erreur augmente avec l'horizon.</p>
+  <div class="formu">
+    <label>Série <select id="p-serie"></select></label>
+    <label>Horizon (trimestres)<input id="p-horizon" type="number" min="1" max="8" value="4"></label>
+    <button id="p-go">Lancer la prévision</button>
+  </div>
+  <div class="zone"><canvas id="c-prev" height="110"></canvas><p class="note" id="note-prev"></p><table id="t-prev" style="margin-top:10px"></table></div>
+</section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const nf = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 0});
+const nf1 = new Intl.NumberFormat('fr-FR', {maximumFractionDigits: 1});
+const get = u => fetch(u).then(r => r.json().then(j => { if(!r.ok) throw new Error(j.erreur||r.status); return j; }));
+Chart.defaults.font.family = 'Public Sans, system-ui, sans-serif';
+Chart.defaults.color = getComputedStyle(document.documentElement).getPropertyValue('--gris').trim();
+const C = {mt:'#2563a8', orange:'#e07a1f', inwi:'#8a4bb0', teal:'#0e8a8a', encre:'#33414e', rouge:'#b83a2e'};
+const COULEUR_OP = {'Maroc Telecom':C.mt, 'Orange (Médi Telecom)':C.orange, 'Inwi (Wana Corporate)':C.inwi};
+const charts = {};
+function dessiner(id, cfg){ if(charts[id]) charts[id].destroy(); charts[id] = new Chart($(id), cfg); }
+function kpi(el, items){ $(el).innerHTML = items.map(([v,l,e]) => `<div class="kpi"><b>${v}</b><span>${l}</span>${e?`<br><em>${e}</em>`:''}</div>`).join(''); }
+function tableau(el, cols, rows){
+  $(el).innerHTML = '<thead><tr>'+cols.map(c=>`<th class="${c.n?'n':''}">${c.t}</th>`).join('')+'</tr></thead><tbody>'+
+   rows.map(r=>'<tr>'+cols.map(c=>`<td class="${c.n?'n':''}">${c.f?c.f(r[c.k],r):r[c.k]}</td>`).join('')+'</tr>').join('')+'</tbody>';
+}
+const court = l => l.replace('Parc Internet','').replace('(en milliers)','').replace(/_/g,' · ').replace(/\s+/g,' ').trim() || 'Total';
+
+async function statut(){
+  const s = await get('/api/statut'); const src = s.source;
+  $('bandeau-source').innerHTML = src.type==='reel'
+    ? `<div class="bandeau">Source : portail data.gov.ma, producteur ${src.producteur}, « Parc de l'Internet », ${src.periode_min} à ${src.periode_max}. <a href="${src.fiche}" target="_blank" rel="noopener">Fiche du jeu de données</a></div>` : '';
+  const st = s.streaming;
+  kpi('kpi-flux', st ? [[st.lots,'micro-lots reçus'],[nf.format(st.lignes_brutes),'lignes reçues'],[nf.format(st.lignes_propres),'lignes conservées'],
+     [nf.format(st.rejetees),'cellules vides rejetées'],[st.derniere_periode||'—','dernier trimestre reçu'],[st.actif?'En cours':'Terminé','état du flux']]
+     : [['—','Aucun flux lancé : exécutez src/streaming_ingest.py']]);
+  return s;
+}
+
+async function bilan(){
+  const [k] = await get('/api/requete/kpis');
+  const an = 100*(k.parc_global/k.parc_global_an_1-1), fa = 100*(k.ftth/k.ftth_an_1-1);
+  kpi('kpis', [[nf.format(k.parc_global),'abonnements Internet, '+k.periode, (an>=0?'+':'')+nf1.format(an)+' % sur un an'],
+    [nf.format(k.mobile),'dont Internet mobile'],[nf.format(k.adsl),'ADSL'],
+    [nf.format(k.ftth),'fibre FTTH','+'+nf1.format(fa)+' % sur un an'],[nf1.format(k.penetration)+' %','taux de pénétration']]);
+  const ev = await get('/api/requete/evolution_technologies');
+  const serie = t => ev.filter(x=>x.technologie===t);
+  const labels = serie('Total').map(x=>x.periode);
+  dessiner('c-global',{type:'line',data:{labels,datasets:[
+    {label:'Total',data:serie('Total').map(x=>x.valeur),borderColor:C.encre,backgroundColor:C.encre,pointRadius:0,tension:.2},
+    {label:'Mobile',data:serie('Mobile').map(x=>x.valeur),borderColor:C.teal,backgroundColor:C.teal,pointRadius:0,tension:.2}]},
+    options:{scales:{x:{ticks:{maxTicksLimit:9}}}}});
+  const f = ev.filter(x=>x.technologie==='ADSL'||x.technologie==='FTTH');
+  const lf = [...new Set(f.map(x=>x.periode))];
+  const val = (t,p)=>{const r=f.find(x=>x.technologie===t&&x.periode===p);return r?r.valeur:null};
+  dessiner('c-fixe',{type:'line',data:{labels:lf,datasets:[
+    {label:'ADSL',data:lf.map(p=>val('ADSL',p)),borderColor:C.mt,backgroundColor:C.mt,pointRadius:0,tension:.2},
+    {label:'Fibre FTTH',data:lf.map(p=>val('FTTH',p)),borderColor:C.orange,backgroundColor:C.orange,pointRadius:0,tension:.2}]},
+    options:{scales:{x:{ticks:{maxTicksLimit:9}}}}});
+}
+
+async function operateurs(){
+  const p = await get('/api/requete/parts_marche_evolution');
+  const labels = [...new Set(p.map(x=>x.periode))];
+  const ops = [...new Set(p.map(x=>x.operateur))];
+  dessiner('c-parts',{type:'line',data:{labels,datasets:ops.map(o=>({label:o,borderColor:COULEUR_OP[o]||C.encre,backgroundColor:(COULEUR_OP[o]||C.encre)+'cc',
+    fill:true,stack:'s',pointRadius:0,tension:.15,data:labels.map(l=>{const r=p.find(x=>x.operateur===o&&x.periode===l);return r?r.part_pct:0})}))},
+    options:{scales:{y:{stacked:true,max:100},x:{ticks:{maxTicksLimit:9}}}}});
+  const c = await get('/api/requete/croissance_annuelle');
+  tableau('t-croissance',[{t:'Série',k:'libelle',f:court},{t:'Parc (milliers)',k:'parc_milliers',n:1,f:v=>nf.format(v)},
+    {t:'Sur un an',k:'croissance_annuelle_pct',n:1,f:v=>(v>0?'+':'')+nf1.format(v)+' %'}],c);
+}
+
+async function saison(){
+  const s = await get('/api/requete/saisonnalite');
+  dessiner('c-saison',{type:'bar',data:{labels:s.map(x=>'T'+x.trimestre),datasets:[{label:'Ajout net moyen',data:s.map(x=>x.ajout_moyen),
+    backgroundColor:s.map(x=>x.ajout_moyen>=0?C.teal:C.rouge)}]},options:{plugins:{legend:{display:false}}}});
+  const r = await get('/api/requete/records_ajouts');
+  tableau('t-records',[{t:'Trimestre',k:'periode'},{t:'Parc global',k:'parc_global',n:1,f:v=>nf.format(v)},{t:'Ajout net',k:'ajout_net',n:1,f:v=>'+'+nf.format(v)}],r);
+}
+
+async function modele(series){
+  const m = await get('/api/modele'); if(!m.metrics) return;
+  const R = m.metrics.resultats;
+  tableau('t-metrics',[{t:'Méthode',k:'nom',f:(v,x)=>v+(v===m.metrics.meilleur?' <span class="tag">retenu</span>':'')},
+    {t:'MAPE',k:'mape',n:1,f:v=>nf1.format(v)+' %'},{t:'MAE',k:'mae',n:1,f:v=>nf.format(v)},{t:'RMSE',k:'rmse',n:1,f:v=>nf.format(v)}],
+    Object.entries(R).map(([nom,v])=>({nom,...v})));
+  $('note-metrics').textContent = `Test : ${m.metrics.periode_test} (${m.metrics.n_test} prévisions). MAE et RMSE en milliers d'abonnements.`;
+  const dispo = [...new Set(m.backtest.map(b=>b.serie))];
+  $('bt-serie').innerHTML = dispo.map(s=>{const l=m.backtest.find(b=>b.serie===s).libelle;return `<option value="${s}">${court(l)}</option>`}).join('');
+  const trace = () => {
+    const b = m.backtest.filter(x=>x.serie===$('bt-serie').value);
+    dessiner('c-bt',{type:'line',data:{labels:b.map(x=>x.periode),datasets:[
+      {label:'Réel',data:b.map(x=>x.reel),borderColor:C.encre,backgroundColor:C.encre,tension:.2},
+      {label:'Modèle',data:b.map(x=>x.prevu),borderColor:C.teal,backgroundColor:C.teal,borderDash:[6,4],tension:.2},
+      {label:'Persistance',data:b.map(x=>x.persistance),borderColor:C.rouge,backgroundColor:C.rouge,borderDash:[2,3],pointRadius:2,tension:.2}]}});
+  };
+  $('bt-serie').onchange = trace; trace();
+}
+
+async function prevoir(){
+  $('note-prev').textContent = 'Calcul Spark en cours…';
+  try{
+    const r = await get(`/api/previsions?serie=${$('p-serie').value}&horizon=${$('p-horizon').value}`);
+    const h = r.historique, p = r.previsions;
+    const labels = [...h.map(x=>x.periode), ...p.map(x=>x.periode)];
+    dessiner('c-prev',{type:'line',data:{labels,datasets:[
+      {label:'Historique',data:[...h.map(x=>x.valeur), ...p.map(()=>null)],borderColor:C.encre,backgroundColor:C.encre,tension:.2},
+      {label:'Prévision',data:[...h.slice(0,-1).map(()=>null), h[h.length-1].valeur, ...p.map(x=>x.valeur)],borderColor:C.orange,backgroundColor:C.orange,borderDash:[6,4],tension:.2}]}});
+    $('note-prev').textContent = `Modèle ${r.modele}. Sur le test, l'erreur moyenne à un trimestre est de ${nf1.format(r.mape_test)} % (${nf1.format(r.mape_persistance)} % avec la simple persistance). Au-delà d'un trimestre, l'incertitude est plus grande.`;
+    tableau('t-prev',[{t:'Trimestre',k:'periode'},{t:'Parc prévu (milliers)',k:'valeur',n:1,f:v=>nf1.format(v)},{t:'Croissance',k:'croissance_pct',n:1,f:v=>(v>0?'+':'')+nf1.format(v)+' %'}],p);
+  }catch(e){ $('note-prev').innerHTML = `<span class="err">${e.message}</span>`; }
+}
+
+(async()=>{
+  try{
+    const s = await statut();
+    if(!s.donnees_pretes){ document.querySelector('main').insertAdjacentHTML('beforeend','<p class="err">Aucune donnée traitée. Lancez : python src/streaming_ingest.py</p>'); return; }
+    await bilan(); await operateurs(); await saison();
+    const sd = (await get('/api/requete/series_disponibles')).filter(x=>x.derniere_valeur>=5 && x.trimestres>=6);
+    $('p-serie').innerHTML = sd.map(x=>`<option value="${x.serie}" ${x.serie==='Q'?'selected':''}>${court(x.libelle)}${x.categorie==='agregat'?' (total)':''}</option>`).join('');
+    $('p-go').onclick = prevoir;
+    if(s.modele_pret){ await modele(); await prevoir(); }
+  }catch(e){ document.querySelector('main').insertAdjacentHTML('beforeend',`<p class="err">${e.message}</p>`); }
+})();
+</script>
+</body>
+</html>

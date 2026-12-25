@@ -1,0 +1,37 @@
+periode,annee,trimestre,serie,libelle,operateur,technologie,categorie,unite,valeur
+T1-2020,2020,1,A,Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,ADSL,detail,milliers,1496.0
+T1-2020,2020,1,B,Parc Internet ADSL_MEDI TELECOM (en milliers),Orange (Médi Telecom),ADSL,detail,milliers,0.0
+T1-2020,2020,1,C,Parc Internet ADSL_WANA CORPORATE (en milliers),Inwi (Wana Corporate),ADSL,detail,milliers,1.0
+T1-2020,2020,1,D,Parc Internet ADSL global (en milliers),Tous,ADSL,agregat,milliers,1497.0
+T1-2020,2020,1,E,Parc Internet mobile_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Mobile,detail,milliers,11888.0
+T1-2020,2020,1,F,Parc Internet mobile_MEDI TELECOM (en milliers),Orange (Médi Telecom),Mobile,detail,milliers,5864.0
+T1-2020,2020,1,G,Parc Internet mobile_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Mobile,detail,milliers,6829.0
+T1-2020,2020,1,H,Parc Internet mobile global (en milliers),Tous,Mobile,agregat,milliers,24582.0
+T1-2020,2020,1,I,Parc Internet mobile Data only (en milliers),Tous,Mobile data seule,detail,milliers,219.0
+T1-2020,2020,1,J,Parc Internet mobile Voix + Data (en milliers),Tous,Mobile voix + data,detail,milliers,24363.0
+T1-2020,2020,1,K,Parc Internet FTTH,Tous,FTTH,detail,unites,138816.0
+T1-2020,2020,1,L,Parc liaisons louées Internet (en milliers),Tous,Liaisons louées,detail,milliers,2.0
+T1-2020,2020,1,M,Parc Internet autres offres (en milliers),Tous,Autres offres,detail,milliers,154.0
+T1-2020,2020,1,N,Parc Internet_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Total,agregat,milliers,13489.0
+T1-2020,2020,1,O,Parc Internet_MEDI TELECOM (en milliers),Orange (Médi Telecom),Total,agregat,milliers,6049.0
+T1-2020,2020,1,P,Parc Internet_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Total,agregat,milliers,6833.0
+T1-2020,2020,1,Q,Parc Internet global (en milliers),Tous,Total,agregat,milliers,26371.0
+T1-2020,2020,1,R,Taux de pénétration de l’Internet,Tous,Pénétration,indicateur,ratio,0.741
+T2-2020,2020,2,A,Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,ADSL,detail,milliers,1573.0
+T2-2020,2020,2,B,Parc Internet ADSL_MEDI TELECOM (en milliers),Orange (Médi Telecom),ADSL,detail,milliers,0.0
+T2-2020,2020,2,C,Parc Internet ADSL_WANA CORPORATE (en milliers),Inwi (Wana Corporate),ADSL,detail,milliers,1.0
+T2-2020,2020,2,D,Parc Internet ADSL global (en milliers),Tous,ADSL,agregat,milliers,1574.0
+T2-2020,2020,2,E,Parc Internet mobile_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Mobile,detail,milliers,11764.0
+T2-2020,2020,2,F,Parc Internet mobile_MEDI TELECOM (en milliers),Orange (Médi Telecom),Mobile,detail,milliers,6126.0
+T2-2020,2020,2,G,Parc Internet mobile_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Mobile,detail,milliers,7394.0
+T2-2020,2020,2,H,Parc Internet mobile global (en milliers),Tous,Mobile,agregat,milliers,25284.0
+T2-2020,2020,2,I,Parc Internet mobile Data only (en milliers),Tous,Mobile data seule,detail,milliers,221.0
+T2-2020,2020,2,J,Parc Internet mobile Voix + Data (en milliers),Tous,Mobile voix + data,detail,milliers,25063.0
+T2-2020,2020,2,K,Parc Internet FTTH,Tous,FTTH,detail,unites,159760.0
+T2-2020,2020,2,L,Parc liaisons louées Internet (en milliers),Tous,Liaisons louées,detail,milliers,2.0
+T2-2020,2020,2,M,Parc Internet autres offres (en milliers),Tous,Autres offres,detail,milliers,190.0
+T2-2020,2020,2,N,Parc Internet_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Total,agregat,milliers,13451.0
+T2-2020,2020,2,O,Parc Internet_MEDI TELECOM (en milliers),Orange (Médi Telecom),Total,agregat,milliers,6355.0
+T2-2020,2020,2,P,Parc Internet_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Total,agregat,milliers,7400.0
+T2-2020,2020,2,Q,Parc Internet global (en milliers),Tous,Total,agregat,milliers,27207.0
+T2-2020,2020,2,R,Taux de pénétration de l’Internet,Tous,Pénétration,indicateur,ratio,0.7568

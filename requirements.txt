@@ -1,0 +1,9 @@
+pyspark>=3.5
+pandas
+numpy
+openpyxl
+requests
+flask
+pyarrow
+jupyter
+matplotlib

@@ -1,0 +1,77 @@
+{
+ "meilleur": "RandomForest",
+ "periode_test": "T4-2024 à T3-2026",
+ "n_train": 440,
+ "n_test": 80,
+ "horizon_test": 8,
+ "seuil_milliers": 5.0,
+ "resultats": {
+  "Baseline persistance": {
+   "rmse": 595.04,
+   "mae": 310.79,
+   "mape": 5.179
+  },
+  "Baseline tendance": {
+   "rmse": 988.05,
+   "mae": 448.59,
+   "mape": 3.763
+  },
+  "LinearRegression": {
+   "rmse": 571.67,
+   "mae": 237.78,
+   "mape": 3.523
+  },
+  "RandomForest": {
+   "rmse": 427.16,
+   "mae": 205.21,
+   "mape": 2.823
+  },
+  "GBT": {
+   "rmse": 487.73,
+   "mae": 220.82,
+   "mape": 3.795
+  }
+ },
+ "importances": [
+  {
+   "variable": "g4",
+   "importance": 0.2267
+  },
+  {
+   "variable": "moy4",
+   "importance": 0.2223
+  },
+  {
+   "variable": "g1",
+   "importance": 0.1789
+  },
+  {
+   "variable": "g2",
+   "importance": 0.1196
+  },
+  {
+   "variable": "g3",
+   "importance": 0.1118
+  },
+  {
+   "variable": "accel",
+   "importance": 0.0647
+  },
+  {
+   "variable": "T4",
+   "importance": 0.0403
+  },
+  {
+   "variable": "T1",
+   "importance": 0.0163
+  },
+  {
+   "variable": "T3",
+   "importance": 0.0103
+  },
+  {
+   "variable": "T2",
+   "importance": 0.0091
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+periode,annee,trimestre,serie,libelle,operateur,technologie,categorie,unite,valeur
+T1-2015,2015,1,A,Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,ADSL,detail,milliers,1028.0
+T1-2015,2015,1,B,Parc Internet ADSL_MEDI TELECOM (en milliers),Orange (Médi Telecom),ADSL,detail,milliers,
+T1-2015,2015,1,C,Parc Internet ADSL_WANA CORPORATE (en milliers),Inwi (Wana Corporate),ADSL,detail,milliers,1.0
+T1-2015,2015,1,D,Parc Internet ADSL global (en milliers),Tous,ADSL,agregat,milliers,1028.0
+T1-2015,2015,1,E,Parc Internet mobile_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Mobile,detail,milliers,4983.0
+T1-2015,2015,1,F,Parc Internet mobile_MEDI TELECOM (en milliers),Orange (Médi Telecom),Mobile,detail,milliers,2486.0
+T1-2015,2015,1,G,Parc Internet mobile_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Mobile,detail,milliers,1818.0
+T1-2015,2015,1,H,Parc Internet mobile global (en milliers),Tous,Mobile,agregat,milliers,9288.0
+T1-2015,2015,1,I,Parc Internet mobile Data only (en milliers),Tous,Mobile data seule,detail,milliers,1205.0
+T1-2015,2015,1,J,Parc Internet mobile Voix + Data (en milliers),Tous,Mobile voix + data,detail,milliers,8083.0
+T1-2015,2015,1,K,Parc Internet FTTH,Tous,FTTH,detail,unites,
+T1-2015,2015,1,L,Parc liaisons louées Internet (en milliers),Tous,Liaisons louées,detail,milliers,1.0
+T1-2015,2015,1,M,Parc Internet autres offres (en milliers),Tous,Autres offres,detail,milliers,2.0
+T1-2015,2015,1,N,Parc Internet_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Total,agregat,milliers,6013.0
+T1-2015,2015,1,O,Parc Internet_MEDI TELECOM (en milliers),Orange (Médi Telecom),Total,agregat,milliers,2486.0
+T1-2015,2015,1,P,Parc Internet_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Total,agregat,milliers,1819.0
+T1-2015,2015,1,Q,Parc Internet global (en milliers),Tous,Total,agregat,milliers,10318.0
+T1-2015,2015,1,R,Taux de pénétration de l’Internet,Tous,Pénétration,indicateur,ratio,0.3048
+T2-2015,2015,2,A,Parc Internet ADSL_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,ADSL,detail,milliers,1065.0
+T2-2015,2015,2,B,Parc Internet ADSL_MEDI TELECOM (en milliers),Orange (Médi Telecom),ADSL,detail,milliers,
+T2-2015,2015,2,C,Parc Internet ADSL_WANA CORPORATE (en milliers),Inwi (Wana Corporate),ADSL,detail,milliers,0.0
+T2-2015,2015,2,D,Parc Internet ADSL global (en milliers),Tous,ADSL,agregat,milliers,1066.0
+T2-2015,2015,2,E,Parc Internet mobile_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Mobile,detail,milliers,5448.0
+T2-2015,2015,2,F,Parc Internet mobile_MEDI TELECOM (en milliers),Orange (Médi Telecom),Mobile,detail,milliers,2705.0
+T2-2015,2015,2,G,Parc Internet mobile_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Mobile,detail,milliers,2036.0
+T2-2015,2015,2,H,Parc Internet mobile global (en milliers),Tous,Mobile,agregat,milliers,10189.0
+T2-2015,2015,2,I,Parc Internet mobile Data only (en milliers),Tous,Mobile data seule,detail,milliers,1053.0
+T2-2015,2015,2,J,Parc Internet mobile Voix + Data (en milliers),Tous,Mobile voix + data,detail,milliers,9136.0
+T2-2015,2015,2,K,Parc Internet FTTH,Tous,FTTH,detail,unites,
+T2-2015,2015,2,L,Parc liaisons louées Internet (en milliers),Tous,Liaisons louées,detail,milliers,1.0
+T2-2015,2015,2,M,Parc Internet autres offres (en milliers),Tous,Autres offres,detail,milliers,2.0
+T2-2015,2015,2,N,Parc Internet_ITISSALAT AL-MAGHRIB (en milliers),Maroc Telecom,Total,agregat,milliers,6514.0
+T2-2015,2015,2,O,Parc Internet_MEDI TELECOM (en milliers),Orange (Médi Telecom),Total,agregat,milliers,2705.0
+T2-2015,2015,2,P,Parc Internet_WANA CORPORATE (en milliers),Inwi (Wana Corporate),Total,agregat,milliers,2037.0
+T2-2015,2015,2,Q,Parc Internet global (en milliers),Tous,Total,agregat,milliers,11256.0
+T2-2015,2015,2,R,Taux de pénétration de l’Internet,Tous,Pénétration,indicateur,ratio,0.3326
